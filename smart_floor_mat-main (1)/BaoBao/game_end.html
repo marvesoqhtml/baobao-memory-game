@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Level Clear</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    font-family: "Nunito", "Arial Rounded MT Bold", sans-serif;
+    background-color: #FFF9E4;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.container {
+    width: 812px;
+    height: 375px;
+    background-color: #FFF9E4;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.blurred-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    filter: blur(3px);
+    -webkit-filter: blur(3px);
+    z-index: 1;
+}
+
+/* Header */
+.header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px 15px;
+    width: 100%;
+    height: 50px;
+}
+
+.timer {
+    font-size: 30px;
+    font-weight: 700;
+    color: #8B6F47;
+    margin-top: -20px;
+}
+
+/* Main Content */
+.main-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex: 1;
+    width: 100%;
+    padding-top: 25px;
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: 110px 110px 110px;
+    grid-template-rows: 130px 130px;
+    gap: 12px;
+}
+
+.card {
+    border-radius: 20px;
+    border: 3px solid #8B6F47;
+    width: 110px;
+    height: 130px;
+}
+
+.card-normal {
+    background-color: #D4A574;
+}
+
+.card-inactive {
+    background-color: #D4A574;
+}
+
+.card-highlighted {
+    background-color: #D4A574;
+}
+
+/* Footer */
+.footer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 10px 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 50px;
+    z-index: 10;
+}
+
+.restart-link {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    text-decoration: none;
+    margin-left: -40px;
+    margin-top: 5px;
+}
+
+.restart-icon {
+    width: 100px;
+    height: auto;
+}
+
+.next-link {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    text-decoration: none;
+    margin-right: -40px;
+    margin-top: 5px;
+}
+
+.next-icon {
+    width: 80px;
+    height: auto;
+}
+
+.content {
+    position: absolute;
+    top: 60%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: #8B6F47;
+    z-index: 10;
+}
+
+.level-title {
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+.percentage {
+    font-size: 36px;
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+.mistakes {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.time-bonus {
+    font-size: 22px;
+    font-weight: 700;
+}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="blurred-background">
+            <!-- Header -->
+            <header class="header">
+                <div class="timer">01:12</div>
+            </header>
+
+            <!-- Main Content -->
+            <main class="main-content">
+                <div class="card-grid">
+                    <div class="card card-normal"></div>
+                    <div class="card card-normal"></div>
+                    <div class="card card-normal"></div>
+                    <div class="card card-inactive"></div>
+                    <div class="card card-highlighted"></div>
+                    <div class="card card-inactive"></div>
+                </div>
+            </main>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <a href="#" class="restart-link">
+                <img src="Assets/restart.png" alt="Restart" class="restart-icon">
+            </a>
+            <a href="#" class="next-link">
+                <img src="Assets/next.png" alt="Next" class="next-icon">
+            </a>
+        </footer>
+
+        <!-- Level Clear Content -->
+        <div class="content">
+            <div class="level-title">level 1 clear !!!</div>
+            <div class="percentage">100%</div>
+            <div class="mistakes">mistakes: 0</div>
+            <div class="time-bonus">time bonus 40pt</div>
+        </div>
+    </div>
+</body>
+</html>

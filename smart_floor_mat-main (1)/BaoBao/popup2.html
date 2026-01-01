@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Popup 2</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            position: fixed;
+        }
+
+        body {
+            font-family: "Nunito", "Arial Rounded MT Bold", sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #000;
+        }
+
+        .popup-container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .popup-image {
+            max-width: 100%;
+            max-height: 100%;
+            width: 100%;
+            object-fit: contain;
+            display: block;
+            position: relative;
+            z-index: 1;
+            transform: scale(1.2);
+        }
+
+        .popup-content {
+            position: absolute;
+            top: 48%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: #8B6F47;
+            z-index: 100;
+        }
+
+        .exit-text {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+
+        .buttons-container {
+            display: flex;
+            gap: -10px;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            top: -10px;
+        }
+
+        .buttons-container img:last-child {
+            margin-left: -40px;
+        }
+
+        .button-image {
+            width: auto;
+            height: 40px;
+            object-fit: contain;
+            cursor: pointer;
+        }
+
+        .buttons-container img:first-child {
+            height: 46px;
+        }
+
+        .buttons-container img:last-child {
+            height: 41px;
+            margin-top: 2.2px;
+        }
+
+        /* Ensure horizontal orientation */
+        @media screen and (orientation: portrait) {
+            .popup-container {
+                transform: rotate(90deg);
+                width: 100vh;
+                height: 100vw;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="popup-container">
+        <img src="Assets/popup2.png" alt="Popup 2" class="popup-image">
+        <div class="popup-content">
+            <div class="exit-text">Are you sure you want<br>to exit?</div>
+            <div class="buttons-container">
+                <img src="Assets/continue.png" alt="Continue" class="button-image">
+                <img src="Assets/exit.png" alt="Exit" class="button-image">
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+

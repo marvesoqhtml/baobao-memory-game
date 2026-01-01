@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Game Rules</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    font-family: "Nunito", "Arial Rounded MT Bold", sans-serif;
+    background-color: #FFF9E4;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.container {
+    width: 812px;
+    height: 375px;
+    background-color: #FFF9E4;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+/* Header */
+.header {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: center;
+    padding: 10px 15px;
+    width: 100%;
+    height: 50px;
+}
+
+.back-link {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    text-decoration: none;
+    justify-self: start;
+    margin-left: -30px;
+    margin-top: -5px;
+}
+
+.back-icon {
+    width: 80px;
+    height: auto;
+}
+
+.timer {
+    font-size: 30px;
+    font-weight: 700;
+    color: #8B6F47;
+    justify-self: center;
+    grid-column: 2;
+    margin-top: -20px;
+}
+
+/* Main Content */
+.main-content {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    padding: 10px 15px;
+    flex: 1;
+    height: calc(100% - 100px);
+}
+
+/* Left Column: Card Grid */
+.left-column {
+    flex: 1.2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 0;
+    padding-top: 50px;
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: 110px 110px 110px;
+    grid-template-rows: 130px 130px;
+    gap: 12px;
+}
+
+.card {
+    border-radius: 20px;
+    border: 3px solid #8B6F47;
+    width: 110px;
+    height: 130px;
+}
+
+.card-normal {
+    background-color: #D4A574;
+}
+
+.card-inactive {
+    background-color: #D4A574;
+}
+
+.card-highlighted {
+    background-color: #D4A574;
+}
+
+/* Right Column: Bear and Text */
+.right-column {
+    flex: 0.8;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    justify-content: flex-start;
+    padding-top: 0;
+    min-width: 0;
+}
+
+.bear-image {
+    width: 100%;
+    max-width: 200px;
+    height: auto;
+    object-fit: contain;
+    margin-top: -5px;
+    margin-left: -75px;
+}
+
+.text-content {
+    font-family: "Nunito", "Arial Rounded MT Bold", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: #8B6F47;
+    line-height: 1.2;
+    margin-top: 0;
+    margin-left: -75px;
+    max-width: 295px;
+}
+
+/* Footer */
+.footer {
+    padding: 10px 15px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    height: 50px;
+    width: 100%;
+}
+
+.next-link {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    text-decoration: none;
+    margin-right: -40px;
+    margin-top: 5px;
+}
+
+.next-icon {
+    width: 80px;
+    height: auto;
+}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <a href="index.html" class="back-link">
+                <img src="Assets/back.png" alt="Back" class="back-icon">
+            </a>
+            <div class="timer">01:12</div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Left Column: Memory Card Grid -->
+            <div class="left-column">
+                <div class="card-grid">
+                    <div class="card card-normal"></div>
+                    <div class="card card-normal"></div>
+                    <div class="card card-normal"></div>
+                    <div class="card card-inactive"></div>
+                    <div class="card card-highlighted"></div>
+                    <div class="card card-inactive"></div>
+                </div>
+            </div>
+
+            <!-- Right Column: Bear and Text -->
+            <div class="right-column">
+                <img src="Assets/bear2.png" alt="Bear" class="bear-image">
+                <div class="text-content">
+                    Here is the game rules:<br>
+                    1. You have to step on the active tiles. They will flip<br>
+                    2. And as you can see there will be matching<br>
+                    images on the back
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <a href="game_rules2.html" class="next-link">
+                <img src="Assets/next.png" alt="Next" class="next-icon">
+            </a>
+        </footer>
+    </div>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Are You Ready?</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        body {
+            font-family: "Nunito", "Arial Rounded MT Bold", sans-serif;
+            background-color: #FFF9E4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 812px;
+            height: 375px;
+            background-color: #FFF9E4;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .bear-image {
+            width: 280px;
+            height: auto;
+            object-fit: contain;
+            margin-bottom: 10px;
+            margin-top: -30px;
+        }
+
+        .question-text {
+            font-size: 24px;
+            font-weight: 700;
+            color: #8B6F47;
+            margin-bottom: 15px;
+            margin-top: -20px;
+        }
+
+        .buttons-container {
+            display: flex;
+            gap: 60px;
+            align-items: center;
+            margin-top: 0px;
+        }
+
+        .button-wrapper {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .button-wrapper::before {
+            content: '';
+            position: absolute;
+            width: 95px;
+            height: 95px;
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        .wrong-wrapper::before {
+            background: radial-gradient(circle, rgba(255, 0, 0, 0.2) 0%, rgba(255, 0, 0, 0.08) 50%, transparent 70%);
+        }
+
+        .correct-wrapper::before {
+            background: radial-gradient(circle, rgba(0, 255, 0, 0.2) 0%, rgba(0, 255, 0, 0.08) 50%, transparent 70%);
+        }
+
+        .wrong-icon,
+        .correct-icon {
+            width: 80px;
+            height: auto;
+            position: relative;
+            z-index: 1;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <img src="Assets/bear4.png" alt="Bear" class="bear-image">
+
+        <div class="question-text">Are you ready?</div>
+
+        <div class="buttons-container">
+            <!-- NO → back to rules -->
+            <a href="game_rules.html" class="button-wrapper wrong-wrapper">
+                <img src="Assets/Wrong.png" alt="No" class="wrong-icon">
+            </a>
+
+            <!-- YES → level selection -->
+            <a href="level_select.html" class="button-wrapper correct-wrapper">
+                <img src="Assets/correct.png" alt="Yes" class="correct-icon">
+            </a>
+        </div>
+    </div>
+</body>
+</html>

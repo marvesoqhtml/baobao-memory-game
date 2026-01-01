@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Choose a level</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    html,body{width:100%;height:100%;overflow:hidden}
+    body{
+      font-family:"Nunito","Arial Rounded MT Bold",sans-serif;
+      background:#FFF9E4;
+      display:flex;justify-content:center;align-items:center;
+    }
+    .wrap{
+      width:812px;height:375px;
+      display:flex;flex-direction:column;
+      justify-content:center;align-items:center;
+      gap:18px;
+      color:#8B6F47;
+      text-align:center;
+    }
+    h1{font-size:30px;font-weight:900}
+    p{font-size:14px;font-weight:700;opacity:.9}
+    .row{display:flex;gap:24px;margin-top:6px}
+    .btn{
+      width:220px;height:86px;
+      border-radius:18px;
+      border:3px solid #8B6F47;
+      background:#D4A574;
+      color:#5C4327;
+      font-weight:900;
+      text-decoration:none;
+      display:flex;flex-direction:column;
+      justify-content:center;align-items:center;
+      transition:transform .12s ease;
+    }
+    .btn:hover{transform:scale(1.02)}
+    .big{font-size:20px}
+    .small{font-size:13px;font-weight:800;opacity:.9;margin-top:6px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Choose a level</h1>
+    <p>All levels use 6 tiles. Difficulty changes time and memory preview.</p>
+
+    <div class="row">
+      <a class="btn" href="game.html?level=easy">
+        <div class="big">EASY</div>
+        <div class="small">40s + preview</div>
+      </a>
+
+      <a class="btn" href="game.html?level=medium">
+        <div class="big">MEDIUM</div>
+        <div class="small">30s + short preview</div>
+      </a>
+
+      <a class="btn" href="game.html?level=hard">
+        <div class="big">HARD</div>
+        <div class="small">20s no preview</div>
+      </a>
+    </div>
+  </div>
+</body>
+</html>

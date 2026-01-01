@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Popup</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            position: fixed;
+        }
+
+        body {
+            font-family: "Nunito", "Arial Rounded MT Bold", sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #000;
+        }
+
+        .popup-container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .bear-popup-frame {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            display: block;
+            position: relative;
+            z-index: 1;
+        }
+
+        .popup-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: #8B6F47;
+            z-index: 100;
+            pointer-events: none;
+        }
+
+        .level-title {
+            font-size: 18px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .percentage {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .mistakes {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .time-bonus {
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        /* Ensure horizontal orientation */
+        @media screen and (orientation: portrait) {
+            .popup-container {
+                transform: rotate(90deg);
+                width: 100vh;
+                height: 100vw;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="popup-container">
+        <img src="Assets/bear_popup_frame.png" alt="Bear Popup Frame" class="bear-popup-frame">
+        <div class="popup-content">
+            <div class="level-title">level 1 clear !!!</div>
+            <div class="percentage">100%</div>
+            <div class="mistakes">mistakes: 0</div>
+            <div class="time-bonus">time bonus 40pt</div>
+        </div>
+    </div>
+</body>
+</html>
+

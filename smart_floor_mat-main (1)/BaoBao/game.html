@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>BaoBao Memory Game</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html, body { width:100%; height:100%; overflow:hidden; }
+
+    body {
+      font-family: "Nunito", "Arial Rounded MT Bold", sans-serif;
+      background-color: #FFF9E4;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      min-height:100vh;
+    }
+
+    .container {
+      width:812px;
+      height:375px;
+      background-color:#FFF9E4;
+      display:flex;
+      flex-direction:column;
+      position:relative;
+      overflow:hidden;
+    }
+
+    /* Header */
+    .header {
+      display:grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      align-items:center;
+      padding:10px 15px;
+      width:100%;
+      height:50px;
+      position:relative;
+    }
+
+    .back-link {
+      display:flex;
+      align-items:center;
+      justify-content:flex-start;
+      text-decoration:none;
+      justify-self:start;
+      margin-left:-30px;
+      margin-top:-5px;
+    }
+    .back-icon { width:80px; height:auto; }
+
+    .timer {
+      font-size:30px;
+      font-weight:700;
+      color:#8B6F47;
+      justify-self:center;
+      grid-column:2;
+      margin-top:-20px;
+      user-select:none;
+    }
+
+    .flower-top-right {
+      position:absolute;
+      top:-5px;
+      right:-25px;
+      width:180px;
+      height:auto;
+      z-index:5;
+      pointer-events:none;
+      opacity:.85;
+    }
+
+    /* Main */
+    .main-content {
+      display:flex;
+      flex-direction:row;
+      justify-content:center;
+      align-items:center;
+      flex:1;
+      width:100%;
+      padding-top:25px;
+      gap:20px;
+    }
+
+    .card-grid {
+      display:grid;
+      grid-template-columns:110px 110px 110px;
+      grid-template-rows:130px 130px;
+      gap:12px;
+    }
+
+    /* Flip card */
+    .card {
+      width:110px;
+      height:130px;
+      border-radius:20px;
+      position:relative;
+      cursor:pointer;
+      user-select:none;
+      perspective: 900px;
+    }
+
+    .card-inner {
+      width:100%;
+      height:100%;
+      position:relative;
+      transform-style: preserve-3d;
+      transition: transform 0.42s ease;
+    }
+
+    .card.revealed .card-inner,
+    .card.matched .card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position:absolute;
+      inset:0;
+      border-radius:20px;
+      border:3px solid #8B6F47;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      backface-visibility:hidden;
+    }
+
+    .card-front {
+      background-color:#D4A574;
+      background-image: url('Assets/paw.png');
+      background-size: 60px 60px;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .card-back {
+      background-color:#F2E0C4;
+      color:#5C4327;
+      font-size:44px;
+      font-weight:900;
+      transform: rotateY(180deg);
+    }
+
+    /* cursor highlight */
+    .card.selected .card-face {
+      box-shadow: 0 0 0 4px rgba(92,67,39,0.25);
+    }
+
+    /* correct / wrong flash */
+    .card.correctFlash .card-face {
+      box-shadow: 0 0 0 4px rgba(0,200,0,0.45), 0 0 14px rgba(0,200,0,0.25);
+    }
+    .card.wrongFlash .card-face {
+      box-shadow: 0 0 0 4px rgba(255,0,0,0.45), 0 0 14px rgba(255,0,0,0.25);
+    }
+
+    .card.matched {
+      cursor:default;
+      opacity:0.92;
+    }
+
+    .status {
+      width:300px;
+      font-size:14px;
+      font-weight:700;
+      color:#8B6F47;
+      line-height:1.25;
+      position:relative;
+    }
+
+    .pill {
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:6px 10px;
+      border:2px solid #8B6F47;
+      border-radius:999px;
+      font-size:12px;
+      margin-top:8px;
+      background: rgba(255,255,255,0.35);
+    }
+
+    .pill-row { display:flex; gap:10px; flex-wrap:wrap; margin-top:6px; }
+
+    /* Footer */
+    .footer {
+      padding:10px 15px;
+      display:flex;
+      justify-content:flex-end;
+      align-items:center;
+      height:50px;
+      width:100%;
+      position:relative;
+    }
+
+    .restart-link {
+      display:flex;
+      align-items:center;
+      justify-content:flex-end;
+      text-decoration:none;
+      margin-right:-40px;
+      margin-top:5px;
+      cursor:pointer;
+    }
+    .restart-icon { width:80px; height:auto; }
+
+    /* ===== END POPUP (bear frame) ===== */
+    #endScreen {
+      display:none;
+      position:absolute;
+      inset:0;
+      background:rgba(255,249,228,0.55);
+      backdrop-filter: blur(1.5px);
+      z-index:50;
+    }
+
+    .popupWrap{
+      position:absolute;
+      left:50%;
+      top:50%;
+      transform:translate(-50%,-50%);
+      width:360px;           /* ✅ smaller */
+      max-width:72%;
+      pointer-events:none;
+    }
+    .popupFrame{
+      width:100%;
+      height:auto;
+      display:block;
+    }
+    .popupText{
+      position:absolute;
+      inset:0;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      color:#8B6F47;
+      gap:8px;
+      padding:16px 18px;
+    }
+    #endTitle{font-size:18px;font-weight:900}
+    #endPercent{font-size:30px;font-weight:900}
+    #endMistakes,#endBonus{font-size:14px;font-weight:800}
+
+    #endRestart, #endNext {
+      position:absolute;
+      bottom:55px;
+      text-decoration:none;
+      color:#8B6F47;
+      font-weight:900;
+      cursor:pointer;
+      user-select:none;
+      z-index:55;
+    }
+    #endRestart { left:60px; }
+    #endNext { right:60px; }
+
+    .endIcon { font-size:34px; line-height:1; }
+    .endText { margin-top:6px; font-size:14px; }
+
+    /* ===== CONFETTI ===== */
+    #confettiContainer {
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      overflow:hidden;
+      z-index:60;
+    }
+    .confetti {
+      position:absolute;
+      top:-10px;
+      width:8px;
+      height:12px;
+      opacity:0.85;
+      animation: fall linear forwards;
+      border-radius:2px;
+    }
+    @keyframes fall {
+      to { transform: translateY(420px) rotate(360deg); opacity:0; }
+    }
+  </style>
+
+  <!-- Firebase SDK (v9 compat matches Smart Mat) -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+
+  <!-- Firebase config in BaoBao folder -->
+  <script src="firebase-config.js"></script>
+</head>
+
+<body>
+  <div class="container">
+
+    <header class="header">
+      <a href="level_select.html" class="back-link">
+        <img src="Assets/back.png" alt="Back" class="back-icon">
+      </a>
+
+      <div class="timer" id="timer">00:00</div>
+      <img src="Assets/flower.png" alt="Flower" class="flower-top-right">
+    </header>
+
+    <main class="main-content">
+      <div class="card-grid">
+        <div class="card" data-zone="1">
+          <div class="card-inner">
+            <div class="card-face card-front"></div>
+            <div class="card-face card-back"></div>
+          </div>
+        </div>
+        <div class="card" data-zone="2">
+          <div class="card-inner">
+            <div class="card-face card-front"></div>
+            <div class="card-face card-back"></div>
+          </div>
+        </div>
+        <div class="card" data-zone="3">
+          <div class="card-inner">
+            <div class="card-face card-front"></div>
+            <div class="card-face card-back"></div>
+          </div>
+        </div>
+        <div class="card" data-zone="4">
+          <div class="card-inner">
+            <div class="card-face card-front"></div>
+            <div class="card-face card-back"></div>
+          </div>
+        </div>
+        <div class="card" data-zone="5">
+          <div class="card-inner">
+            <div class="card-face card-front"></div>
+            <div class="card-face card-back"></div>
+          </div>
+        </div>
+        <div class="card" data-zone="6">
+          <div class="card-inner">
+            <div class="card-face card-front"></div>
+            <div class="card-face card-back"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="status" id="status">
+        Step on tiles 1–6 to flip cards.<br>
+        Match all pairs to clear the level!
+        <div class="pill-row">
+          <div class="pill" id="connState">Smart Mat: connecting…</div>
+          <div class="pill" id="levelPill">Level: Easy</div>
+          <div class="pill" id="scorePill">Score: 0</div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <a class="restart-link" id="restartBtn">
+        <img src="Assets/restart.png" alt="Restart" class="restart-icon">
+      </a>
+    </footer>
+
+    <!-- End Screen -->
+    <div id="endScreen">
+      <div class="popupWrap">
+        <img src="Assets/bear_popup_frame.png" class="popupFrame" alt="popup">
+        <div class="popupText">
+          <div id="endTitle">level 1 clear !!!</div>
+          <div id="endPercent">100%</div>
+          <div id="endMistakes">mistakes: 0</div>
+          <div id="endBonus">time bonus 40pt</div>
+        </div>
+      </div>
+
+      <a id="endRestart">
+        <div class="endIcon">↻</div>
+        <div class="endText">restart</div>
+      </a>
+
+      <a id="endNext">
+        <div class="endIcon">→</div>
+        <div class="endText">next</div>
+      </a>
+    </div>
+
+    <div id="confettiContainer"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
